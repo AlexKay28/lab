@@ -20,3 +20,19 @@ Key                    | Default | Description
 
 The levels that are shipped with DeepMind Lab can be found in
 [game_scripts/levels](../game_scripts/levels).
+
+## Delayed match
+
+Run `bazel run :game -- -l delayed_match` to play. Follow the corridor
+past two cues. Each is independently an apple or a lemon. At the junction,
+take the strawberry if the cues matched, or the mushroom if they differed.
+The two choices switch sides randomly. The episode seed determines both
+cues and the placement of the choices.
+
+Cue pickups give no reward. The first choice ends the episode with +1
+for a correct answer or −1 for a mistake. Timing out gives 0. The default
+limit is 60 seconds, configurable with `episodeLengthSeconds`.
+
+The bends hide earlier cues. To evaluate visual memory, use pixel
+observations and report accuracy and timeout rate separately. Guessing
+on every trial gives 50% expected accuracy.
